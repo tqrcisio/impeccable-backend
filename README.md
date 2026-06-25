@@ -28,3 +28,7 @@ pnpm dev
 - `pnpm build` production build
 - `pnpm typecheck` runs `tsc --noEmit`
 - `pnpm lint` ESLint
+
+## The skill itself
+
+The `skill/` folder is the actual impeccable-backend Claude Code skill (SKILL.md, reference/, scripts/). Copy it into `~/.claude/skills/impeccable-backend` to use it.

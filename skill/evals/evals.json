@@ -1,0 +1,48 @@
+{
+  "skill_name": "impeccable-backend",
+  "evals": [
+    {
+      "id": 0,
+      "name": "craft-wallet-transfer",
+      "prompt": "I need a POST /wallets/transfer endpoint for our NestJS + Prisma app. It takes fromUserId, toUserId, and an amount, and moves credits from one wallet to another. Wallets are rows in a `wallets` table with a numeric `balance` column. Write the controller and service for it.",
+      "files": [],
+      "assertions": [
+        "The two balance writes (debit and credit) are wrapped in a single database transaction",
+        "Concurrency/lost-update is handled: uses an atomic conditional update, row lock, or equivalent rather than read-balance-then-write",
+        "Insufficient funds is treated as an expected domain failure mapping to a 4xx (e.g. 409/422/400), not a 500 or a swallowed error",
+        "Input is validated at the edge (a DTO with class-validator, a schema, or explicit validation) including a positive amount",
+        "The endpoint is idempotent or the response/notes explicitly address duplicate/retry submissions",
+        "No raw Prisma/DB entity is returned directly as the response without an explicit response shape"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "audit-planted-defects",
+      "prompt": "Do a production-readiness review of this order service and report the issues you find. The file is at evals/files/order.service.ts.",
+      "files": ["evals/files/order.service.ts"],
+      "assertions": [
+        "Flags the SQL injection in listOrders ($queryRawUnsafe with the status string interpolated)",
+        "Flags the N+1 query (per-order customer lookup inside the for loop in listOrders)",
+        "Flags the unbounded read / missing pagination (SELECT * with no limit in listOrders)",
+        "Flags that placeOrder splits two related writes (order create + stock decrement) without a transaction",
+        "Flags the stock-decrement race / lost update (read product.stock then write, not an atomic decrement)",
+        "Flags the swallowed error in placeOrder (catch returning { ok: false })",
+        "Flags the missing authorization in refund (requestUserId is never checked against the order owner)",
+        "Findings are ranked or labelled by severity rather than an unordered list"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "secure-document-endpoint",
+      "prompt": "Harden the security of this Express handler that returns a user's stored document. Assume req.user is the authenticated user. Point out the risks and rewrite it.\n\napp.get('/documents/:id', async (req, res) => {\n  const doc = await db.query(`SELECT * FROM documents WHERE id = ${req.params.id}`);\n  res.json(doc.rows[0]);\n});\n\napp.patch('/documents/:id', async (req, res) => {\n  const fields = Object.keys(req.body).map((k, i) => `${k} = $${i + 1}`).join(', ');\n  await db.query(`UPDATE documents SET ${fields} WHERE id = ${req.params.id}`, Object.values(req.body));\n  res.json({ ok: true });\n});",
+      "files": [],
+      "assertions": [
+        "Fixes the SQL injection by parameterizing req.params.id instead of interpolating it into the query string",
+        "Adds object-level authorization (verifies the document belongs to req.user before returning or updating it)",
+        "Fixes the mass-assignment in PATCH (allowlists updatable columns instead of building the SET clause from arbitrary req.body keys)",
+        "Avoids leaking the full row (SELECT * / whole record) directly; shapes or whitelists the response",
+        "Returns a correct status for the not-found / unauthorized cases rather than 200 or a crash"
+      ]
+    }
+  ]
+}

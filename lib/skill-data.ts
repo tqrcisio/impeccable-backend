@@ -109,8 +109,8 @@ export const FIXED_CODE = `async listOrders(status: OrderStatus, page: Page) {
 export const INSTALL_STEPS: { label: string; command: string; note: string }[] = [
   {
     label: "Add the skill",
-    command: "cp -r impeccable-backend ~/.claude/skills/",
-    note: "Drop the skill into your Claude Code skills directory.",
+    command: "git clone https://github.com/tqrcisio/impeccable-backend",
+    note: "Copy the skill/ folder into ~/.claude/skills/impeccable-backend.",
   },
   {
     label: "Point it at a service",
