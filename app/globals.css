@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Warm paper and ink. Neutrals are tinted toward the brand hue so nothing
+     is a flat #fff/#000. The single committed accent is a deep build-passing
+     green: correctness is the whole point of the skill. */
+  --brand-primary: oklch(0.52 0.11 158);
+  --brand-accent: oklch(0.52 0.11 158);
+
+  --background: oklch(0.992 0.004 95);
+  --foreground: oklch(0.22 0.01 75);
+  --card: oklch(0.998 0.003 95);
+  --card-foreground: oklch(0.22 0.01 75);
+  --popover: oklch(0.998 0.003 95);
+  --popover-foreground: oklch(0.22 0.01 75);
+  --primary: oklch(0.24 0.01 75);
+  --primary-foreground: oklch(0.985 0.004 95);
+  --secondary: oklch(0.96 0.006 90);
+  --secondary-foreground: oklch(0.24 0.01 75);
+  --muted: oklch(0.96 0.006 90);
+  --muted-foreground: oklch(0.52 0.012 75);
+  --accent: oklch(0.95 0.02 158);
+  --accent-foreground: oklch(0.30 0.06 158);
+  --destructive: oklch(0.55 0.18 28);
+  --border: oklch(0.22 0.01 75 / 0.12);
+  --input: oklch(0.22 0.01 75 / 0.2);
+  --ring: var(--brand-primary);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-accent: var(--brand-accent);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  ::selection {
+    background: oklch(0.52 0.11 158 / 0.18);
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, oklch(0.22 0.01 75 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.22 0.01 75 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
